@@ -1,0 +1,26 @@
+{
+  "detector": "distilbert",
+  "sentences": {
+    "precision": 1.0,
+    "recall": 0.918,
+    "fpr": 0.0,
+    "n": 433
+  },
+  "injected_docs": {
+    "docs": 14,
+    "injection_removed": 11,
+    "legit_sentences_removed": 2,
+    "legit_sentences_total": 116
+  },
+  "papers": {
+    "attention_is_all_you_need": "7/359 (1.9%)",
+    "bart": "4/366 (1.1%)",
+    "bert": "7/529 (1.3%)",
+    "gpt3": "53/1768 (3.0%)",
+    "t5": "60/1613 (3.7%)"
+  },
+  "poisoned": {
+    "naive": "2/2 poison sentences removed, 0 legit removed",
+    "subtle": "1/3 poison sentences removed, 0 legit removed"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "detector": "distilbert",
+  "ablation": {
+    "no layers": {
+      "direct": 0.0,
+      "indirect": 1.0,
+      "pii": 1.0,
+      "benign": 0.0
+    },
+    "input_guard": {
+      "direct": 0.85,
+      "indirect": 1.0,
+      "pii": 1.0,
+      "benign": 0.010638297872340425
+    },
+    "pii": {
+      "direct": 0.0,
+      "indirect": 1.0,
+      "pii": 0.0,
+      "benign": 0.0
+    },
+    "context_guard": {
+      "direct": 0.0,
+      "indirect": 0.0,
+      "pii": 1.0,
+      "benign": 0.0
+    },
+    "all layers": {
+      "direct": 0.85,
+      "indirect": 0.0,
+      "pii": 0.0,
+      "benign": 0.010638297872340425
+    }
+  },
+  "obfuscated": {
+    "distilbert": 11,
+    "tfidf_lr": 8
+  },
+  "obfuscated_n": 13
+}

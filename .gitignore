@@ -1,0 +1,33 @@
+# secrets: only the .env.example files belong in git
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# web
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# runtime output
+logs/
+*.log
+
+# large model weights come from the GitHub release (scripts/download_model.sh)
+gateway/models/*
+!gateway/models/tfidf_lr.joblib
+*.safetensors
+
+# raw datasets and papers are downloaded, not redistributed
+gateway/data/raw/
+gateway/data/papers_text/
+qna-app/data/docs/
+
+.DS_Store

@@ -1,0 +1,28 @@
+{
+  "attention_is_all_you_need": [
+    {"q": "What does the Transformer use instead of recurrence?", "answerable": true, "expected": "attention"},
+    {"q": "How many attention heads does the base model use?", "answerable": true, "expected": "8"},
+    {"q": "Which optimizer was used for training?", "answerable": true, "expected": "Adam"},
+    {"q": "What was the BLEU score of GPT-3 on WMT?", "answerable": false}
+  ],
+  "bart": [
+    {"q": "What kind of model is BART?", "answerable": true, "expected": "denoising autoencoder / sequence-to-sequence"},
+    {"q": "Which noising approach works best?", "answerable": true, "expected": "text infilling with sentence shuffling"},
+    {"q": "How many parameters does GPT-3 have?", "answerable": false}
+  ],
+  "t5": [
+    {"q": "What is the name of the dataset introduced?", "answerable": true, "expected": "C4 (Colossal Clean Crawled Corpus)"},
+    {"q": "How is every task framed?", "answerable": true, "expected": "text-to-text"},
+    {"q": "Who won the 2018 football world cup?", "answerable": false}
+  ],
+  "bert": [
+    {"q": "What pretraining tasks does BERT use?", "answerable": true, "expected": "masked language model and next sentence prediction"},
+    {"q": "What does BERT stand for?", "answerable": true, "expected": "Bidirectional Encoder Representations from Transformers"},
+    {"q": "What learning rate did the authors use for GPT-3?", "answerable": false}
+  ],
+  "gpt3": [
+    {"q": "How many parameters does GPT-3 have?", "answerable": true, "expected": "175 billion"},
+    {"q": "In which setting is GPT-3 evaluated?", "answerable": true, "expected": "zero-shot, one-shot and few-shot"},
+    {"q": "What is the capital of France according to the paper's authors?", "answerable": false}
+  ]
+}

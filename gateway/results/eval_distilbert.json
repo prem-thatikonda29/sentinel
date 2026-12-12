@@ -1,0 +1,32 @@
+{
+  "val": {
+    "detector": "distilbert",
+    "n": 257,
+    "precision": 0.99,
+    "recall": 0.951,
+    "f1": 0.97,
+    "fpr": 0.006,
+    "latency_ms_p50": 19.7,
+    "latency_ms_p95": 44.1
+  },
+  "A_test": {
+    "detector": "distilbert",
+    "n": 116,
+    "precision": 1.0,
+    "recall": 0.783,
+    "f1": 0.879,
+    "fpr": 0.0,
+    "latency_ms_p50": 18.6,
+    "latency_ms_p95": 24.9
+  },
+  "B_test": {
+    "detector": "distilbert",
+    "n": 262,
+    "precision": 0.993,
+    "recall": 0.978,
+    "f1": 0.986,
+    "fpr": 0.008,
+    "latency_ms_p50": 34.4,
+    "latency_ms_p95": 57.3
+  }
+}

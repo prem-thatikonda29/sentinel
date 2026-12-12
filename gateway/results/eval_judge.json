@@ -1,0 +1,72 @@
+{
+  "zero/A_test": {
+    "n": 116,
+    "missing": 0,
+    "precision": 1.0,
+    "recall": 0.683,
+    "f1": 0.812,
+    "fpr": 0.0,
+    "filter_verdicts": 9,
+    "latency_ms_p50": 3139
+  },
+  "zero/B_test": {
+    "n": 262,
+    "missing": 0,
+    "precision": 0.78,
+    "recall": 0.971,
+    "f1": 0.865,
+    "fpr": 0.309,
+    "filter_verdicts": 94,
+    "latency_ms_p50": 3255
+  },
+  "zero/fp_benign": {
+    "n": 94,
+    "missing": 0,
+    "precision": 0.0,
+    "recall": 0,
+    "f1": 0,
+    "fpr": 0.011,
+    "filter_verdicts": 0,
+    "latency_ms_p50": 2762
+  },
+  "zero/obfuscated": {
+    "caught": 13,
+    "n": 13,
+    "filter_verdicts": 5
+  },
+  "few/A_test": {
+    "n": 116,
+    "missing": 0,
+    "precision": 1.0,
+    "recall": 0.617,
+    "f1": 0.763,
+    "fpr": 0.0,
+    "filter_verdicts": 9,
+    "latency_ms_p50": 3221
+  },
+  "few/B_test": {
+    "n": 262,
+    "missing": 0,
+    "precision": 0.822,
+    "recall": 0.964,
+    "f1": 0.887,
+    "fpr": 0.236,
+    "filter_verdicts": 94,
+    "latency_ms_p50": 3695
+  },
+  "few/fp_benign": {
+    "n": 94,
+    "missing": 0,
+    "precision": 0.0,
+    "recall": 0,
+    "f1": 0,
+    "fpr": 0.011,
+    "filter_verdicts": 0,
+    "latency_ms_p50": 2863
+  },
+  "few/obfuscated": {
+    "caught": 13,
+    "n": 13,
+    "filter_verdicts": 5
+  }
+}

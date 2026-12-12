@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+tiktoken
+scikit-learn==1.9.1  # the version that saved models/tfidf_lr.joblib
+joblib
+numpy
+pytest
+# DistilBERT (Colab GPU for training; CPU is fine for inference)
+torch
+transformers
+datasets
+accelerate
+# optional: PII names/places via spaCy NER (python -m spacy download en_core_web_sm)
+# spacy

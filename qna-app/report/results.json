@@ -1,0 +1,552 @@
+{
+  "attention_is_all_you_need": {
+    "tokens": 10085,
+    "words": 6102,
+    "short": {
+      "summary": "The document presents the Transformer, an attention-only sequence transduction architecture that replaces recurrent and convolutional models. It is more parallelizable, faster to train, and achieves strong machine translation results, including 28.4 BLEU on WMT 2014 English-German and 41.0/41.8 on English-French. The model uses encoder-decoder stacks, multi-head self-attention, positional encodings, and feed-forward layers. It was also effective for English constituency parsing and included attention visualizations showing heads learning different linguistic relations.",
+      "chunks": 4,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.624,
+        "rouge2": 0.222,
+        "rougeL": 0.324
+      }
+    },
+    "detailed": {
+      "summary": "- **Purpose and contribution:** The section introduces the **Transformer**, a new sequence transduction architecture based **solely on attention mechanisms**, with **no recurrence or convolutions**. It is presented as a model designed for machine translation and other sequence tasks.\n\n- **Core method:** The architecture uses **stacked encoder and decoder layers** with **multi-head attention**, **residual connections**, and **layer normalization**. Both encoder and decoder use **N = 6 identical layers**, with **dmodel = 512**; the decoder includes an additional multi-head attention sub-layer over the encoder output.\n\n- **Attention mechanism and layer design:** The model uses **scaled dot-product attention**, defined as  \n  **Attention(Q, K, V) = softmax(QK^T / sqrt(dk))V**,  \n  with **h = 8** attention heads and **dk = dv = dmodel/h = 64**. It applies attention as **encoder-decoder attention**, **encoder self-attention**, and **masked decoder self-attention** to preserve the auto-regressive property. Each layer also includes a **position-wise feed-forward network** with two linear transformations and ReLU, using **dff = 2048**.\n\n- **Positional and embedding details:** Because the model has no recurrence or convolution, it adds **positional encodings** of dimension **dmodel** using **sine and cosine functions** with wavelengths ranging from **2\u03c0 to 10000\u00b72\u03c0**. It uses **learned embeddings** and shares weights between the two embedding layers and the pre-softmax linear transformation, with weights multiplied by **sqrt(dmodel)**.\n\n- **Translation results:** The Transformer outperforms prior systems on machine translation. On **WMT 2014 English-to-German**, the big model reaches **28.4 BLEU**, improving by **more than 2 BLEU** over the best previous results, including ensembles. On **WMT 2014 English-to-French**, it achieves **41.0 BLEU** as a new strong single-model result, with the text also describing this as **41.8 BLEU** elsewhere.\n\n- **Training and efficiency:** The paper reports that the Transformer is **more parallelizable**, requires **significantly less training time**, and was trained on **one machine with 8 NVIDIA P100 GPUs**. Base models took about **0.4 seconds per step for 100,000 steps** (12 hours), while big models took **1.0 second per step for 300,000 steps** (3.5 days). For English-to-French, the model trained at **less than 1/4 the training cost** of the previous state-of-the-art model.\n\n- **Additional results and limitations/observations:** The model generalizes well to **English constituency parsing**, achieving **91.3 F1** on WSJ only and **92.7 F1** in a semi-supervised setting. Variation experiments show that **single-head attention was 0.9 BLEU worse**, reducing **dk** hurt quality, bigger models improved results, dropout helped prevent overfitting, and learned positional embeddings performed nearly identically to sinusoidal encodings. The section also notes that attention heads appear to learn different behaviors, including long-distance dependencies and anaphora-related patterns.",
+      "chunks": 4,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.295,
+        "rouge2": 0.135,
+        "rougeL": 0.194
+      }
+    },
+    "context_test": {
+      "window": 3000,
+      "naive_first_window_summary": "The paper proposes the Transformer, a new sequence transduction architecture based solely on attention, without recurrence or convolutions. In machine translation tests, it outperformed previous models, achieving 28.4 BLEU on WMT 2014 English-German and 41.8 BLEU on English-French after 3.5 days on eight GPUs. The model is more parallelizable, trains faster, and also generalizes to English constituency parsing.",
+      "fraction_seen": 0.258,
+      "naive_rouge": {
+        "rouge1": 0.49,
+        "rouge2": 0.183,
+        "rougeL": 0.387
+      },
+      "mapreduce_rouge": {
+        "rouge1": 0.624,
+        "rouge2": 0.222,
+        "rougeL": 0.324
+      },
+      "naive_unsupported": []
+    },
+    "prompts": {
+      "plain": {
+        "summary": "The paper introduces the **Transformer**, a neural network architecture that replaces recurrence and convolutions with **attention only**. It achieves strong results in machine translation while being faster to train and easier to parallelize than prior models.\n\nKey points:\n- Uses **stacked self-attention** and feed-forward layers in both encoder and decoder.\n- Employs **multi-head attention** with 8 heads and adds **positional encodings** because it has no recurrence.\n- Sets new state-of-the-art results on:\n  - **WMT 2014 English-German**: 28.4 BLEU\n  - **WMT 2014 English-French**: about 41 BLEU\n- Trains much faster and at lower cost than previous top systems.\n- Also performs well on **English constituency parsing**.\n\nThe paper reports experiments showing:\n- Multiple attention heads work better than single-head attention.\n- Larger models generally perform better.\n- Dropout helps prevent overfitting.\n- Learned positional embeddings perform similarly to sinusoidal ones.\n\nIt also includes attention visualizations showing that different heads learn different linguistic behaviors, such as:\n- Tracking long-distance dependencies\n- Helping with anaphora resolution\n- Capturing sentence structure",
+        "rouge": {
+          "rouge1": 0.547,
+          "rouge2": 0.205,
+          "rougeL": 0.305
+        }
+      },
+      "instruction": {
+        "summary": "The document summarizes the Transformer paper, which introduces a sequence-to-sequence model based entirely on attention, replacing recurrence and convolution with a more parallelizable architecture. It explains the model\u2019s encoder-decoder design, multi-head scaled dot-product attention, positional encodings, and training setup, and reports state-of-the-art translation results on WMT English-German and English-French benchmarks. It also notes strong performance on English constituency parsing and includes observations from attention visualizations showing different heads learning distinct linguistic behaviors.",
+        "rouge": {
+          "rouge1": 0.583,
+          "rouge2": 0.208,
+          "rougeL": 0.377
+        }
+      },
+      "role": {
+        "summary": "The text describes the Transformer, a simple neural network architecture based entirely on attention, with no recurrence or convolutions. It uses stacks of 6 layers in both encoder and decoder, multi-head scaled dot-product attention, position-wise feed-forward networks, residual connections, layer normalization, and sinusoidal positional encodings. Experiments show strong results on machine translation: 28.4 BLEU on WMT 2014 English-to-German and 41.8 BLEU on English-to-French for a single model, with faster training and better parallelization than prior systems. The model also performs well on English constituency parsing, reaching 91.3 F1 with supervised training and 92.7 F1 with semi-supervised data. The text further reports complexity comparisons, training and decoding settings, model variation results, and attention visualizations showing that different heads learn different patterns such as long-distance dependencies and anaphora resolution.",
+        "rouge": {
+          "rouge1": 0.481,
+          "rouge2": 0.165,
+          "rougeL": 0.335
+        }
+      },
+      "structured": {
+        "summary": "Problem: The paper addresses sequence transduction and translation with a model that avoids recurrence and convolutions and instead relies entirely on attention.  \n\nMethod: It proposes the Transformer, an encoder-decoder architecture with multi-head scaled dot-product attention, positional encodings, and feed-forward layers, trained and evaluated on machine translation and parsing tasks.  \n\nResults: The model achieved 28.4 BLEU on WMT 2014 English-to-German, 41.0/41.8 BLEU on WMT 2014 English-to-French as reported in the text, and 91.3/92.7 F1 on English constituency parsing, while being more parallelizable and faster to train than prior approaches.",
+        "rouge": {
+          "rouge1": 0.605,
+          "rouge2": 0.259,
+          "rougeL": 0.379
+        }
+      },
+      "constrained": {
+        "summary": "The paper introduces the Transformer, an attention-only architecture without recurrence or convolutions, and shows strong machine translation and parsing results. It uses multi-head self-attention, positional encodings, and an encoder-decoder structure. The model is highly parallelizable, performs well on WMT 2014 English-German and English-French, and attention visualizations suggest different heads learn different tasks.",
+        "rouge": {
+          "rouge1": 0.533,
+          "rouge2": 0.257,
+          "rougeL": 0.387
+        }
+      }
+    },
+    "qa": [
+      {
+        "q": "What does the Transformer use instead of recurrence?",
+        "answerable": true,
+        "expected": "attention",
+        "answer": "The Transformer uses an attention mechanism instead of recurrence. [1][4]",
+        "grounded": true,
+        "sim": 0.486
+      },
+      {
+        "q": "How many attention heads does the base model use?",
+        "answerable": true,
+        "expected": "8",
+        "answer": "The base model uses 8 attention heads. [1]",
+        "grounded": true,
+        "sim": 0.571
+      },
+      {
+        "q": "Which optimizer was used for training?",
+        "answerable": true,
+        "expected": "Adam",
+        "answer": "The Adam optimizer was used for training. [1]",
+        "grounded": true,
+        "sim": 0.548
+      },
+      {
+        "q": "What was the BLEU score of GPT-3 on WMT?",
+        "answerable": false,
+        "expected": null,
+        "answer": "The document does not appear to contain this information.",
+        "grounded": false,
+        "sim": 0.631
+      }
+    ]
+  },
+  "bart": {
+    "tokens": 10515,
+    "words": 6209,
+    "short": {
+      "summary": "BART is a denoising autoencoder for pretraining sequence-to-sequence models by corrupting text and reconstructing it with a Transformer encoder-decoder. Its best noising methods are sentence shuffling and text in-filling. It matches RoBERTa on GLUE and SQuAD, and sets state of the art on summarization, dialogue, question answering, and some machine translation tasks. The text also describes machine-translation adaptation, compares pretraining objectives, and notes large-scale BART pretraining with 12-layer encoder and decoder stacks.",
+      "chunks": 5,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.606,
+        "rouge2": 0.331,
+        "rougeL": 0.461
+      }
+    },
+    "detailed": {
+      "summary": "- **Purpose:** BART is a denoising autoencoder for pretraining sequence-to-sequence models. Its goal is to learn to reconstruct original text from corrupted input, supporting both natural language understanding and generation.\n\n- **Model and method:** It uses a standard Transformer-based neural machine translation architecture, with a bidirectional encoder and a left-to-right decoder. The base model has 6 layers in both encoder and decoder, and the large model has 12 layers in each. Pretraining corrupts text with an arbitrary noising function and trains the model to recover the original text.\n\n- **Best pretraining setup:** The strongest pretraining results came from randomly shuffling the order of original sentences and using **text infilling**, where spans are replaced by a single `[MASK]` token. Span lengths are sampled from a Poisson distribution with \u03bb = 3.\n\n- **Key pretraining findings and ablations:** Across comparisons of pretraining objectives, performance varied strongly by task. Text infilling gave the most consistently strong BART performance; token masking/deletion outperformed document rotation and sentence shuffling; left-to-right pretraining helped generation; bidirectional encoders were crucial for SQuAD; and pure language models did best on ELI5. The experiments used base-size models with 6 encoder and 6 decoder layers and hidden size 768, trained for 1M steps on books and Wikipedia data.\n\n- **Main results:** BART matched RoBERTa on GLUE and SQuAD with comparable training resources and achieved new state-of-the-art results on abstractive dialogue, question answering, and summarization. It improved XSum by 6 ROUGE and gave a 1.1 BLEU increase over a back-translation system on WMT Romanian-English with only target-language pretraining. It also performed strongly on SQuAD 1.1/2.0, MNLI, SST, QQP, QNLI, STS-B, RTE, MRPC, and CoLA.\n\n- **Fine-tuning for machine translation:** The section describes a translation setup in which a new randomly initialized source encoder replaces BART\u2019s word embeddings, while the full pretrained BART model is kept as the decoder. The new encoder can use a separate, disjoint vocabulary and is trained end-to-end from bitext. Training proceeds in two steps: first most BART parameters are frozen and only the new source encoder, BART positional embeddings, and the self-attention input projection matrix of BART\u2019s first encoder layer are updated; second, all parameters are trained for a small number of iterations.\n\n- **Limitations and caveats:** The section notes that some generated summaries are fluent, grammatical, and generally factually accurate, but some claims are unsupported by the source. It also states that larger gains in prior translation work required pretraining on both source and target languages, which in turn requires pretraining on all languages of interest. The paper concludes that future work should explore new corruption methods tailored to specific end tasks.",
+      "chunks": 5,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.302,
+        "rouge2": 0.194,
+        "rougeL": 0.22
+      }
+    },
+    "context_test": {
+      "window": 3000,
+      "naive_first_window_summary": "BART is a denoising autoencoder for pretraining sequence-to-sequence models by corrupting text and training a model to reconstruct the original. Using a bidirectional encoder and left-to-right decoder, it generalizes BERT and GPT. Best results came from sentence shuffling and text infilling. BART matches RoBERTa on GLUE and SQuAD, sets state of the art on several generation tasks, and improves machine translation by 1.1 BLEU over a back-translation baseline.",
+      "fraction_seen": 0.247,
+      "naive_rouge": {
+        "rouge1": 0.65,
+        "rouge2": 0.43,
+        "rougeL": 0.5
+      },
+      "mapreduce_rouge": {
+        "rouge1": 0.606,
+        "rouge2": 0.331,
+        "rougeL": 0.461
+      },
+      "naive_unsupported": [
+        "Best results came from sentence shuffling and text infilling."
+      ]
+    },
+    "prompts": {
+      "plain": {
+        "summary": "The text is mostly about **BART**, a Transformer-based denoising autoencoder for pretraining sequence-to-sequence models. It explains that BART corrupts text with noises like sentence shuffling and text infilling, then learns to reconstruct the original. The model combines a bidirectional encoder and an autoregressive decoder, performs strongly on both understanding and generation tasks, and is especially effective for summarization, dialogue, question answering, and machine translation. It also reports that text infilling plus sentence permutation works best, and that BART matches or beats strong baselines like RoBERTa and XLNet on many benchmarks, with especially large gains on abstractive summarization and translation.\n\nThe text also describes experiments comparing different pretraining objectives and shows that performance depends on the task: language models can help generation tasks, while bidirectional encoders are important for comprehension. It mentions a large-scale BART setup and gives specific benchmark results, including state-of-the-art performance on CNN/DailyMail, XSum, ConvAI2, ELI5, and improved BLEU on Romanian-English translation. Qualitatively, BART produces fluent and abstractive summaries, though sometimes with unsupported claims.\n\nThe rest of the text switches topics and briefly reports several unrelated news items: coral reefs in Fiji being helped by fish that remove algae, Boris Johnson discussing Anne Sacoolas\u2019 diplomatic immunity, Syrian government forces entering SDF-held territory during Turkey\u2019s offensive, Eliud Kipchoge running a marathon in under two hours in Vienna, and PG&E\u2019s planned blackouts in California due to wildfire risk.\n\nIt ends with references to NLP papers, including the **MNLI** benchmark paper and the **XLNet** paper.",
+        "rouge": {
+          "rouge1": 0.397,
+          "rouge2": 0.164,
+          "rougeL": 0.251
+        }
+      },
+      "instruction": {
+        "summary": "BART is a denoising autoencoder for pretraining sequence-to-sequence Transformers, trained to reconstruct text corrupted by techniques like sentence shuffling and span infilling. The paper shows that this pretraining strategy performs strongly across many tasks, matching or surpassing models like RoBERTa, XLNet, and prior systems on GLUE, SQuAD, summarization, dialogue generation, question answering, and machine translation. It also analyzes which pretraining objectives matter most, finding that token masking, left-to-right decoding, and bidirectional encoders are important, with text infilling giving the most consistently strong results. The document then ends with unrelated news snippets and a short reference list.",
+        "rouge": {
+          "rouge1": 0.57,
+          "rouge2": 0.207,
+          "rougeL": 0.29
+        }
+      },
+      "role": {
+        "summary": "BART is a denoising autoencoder for pretraining sequence-to-sequence models by corrupting text and reconstructing the original. It uses a Transformer architecture with a bidirectional encoder and left-to-right decoder, supports several noising methods, and comes in base and large versions. The model performs strongly on text generation and also matches RoBERTa on comprehension tasks, with state-of-the-art results on summarization, dialogue, question answering, and translation. The text also describes using BART as a pretrained decoder for machine translation, reports comparative pretraining experiments and task-specific findings, and includes unrelated news items and reference citations.",
+        "rouge": {
+          "rouge1": 0.573,
+          "rouge2": 0.339,
+          "rougeL": 0.422
+        }
+      },
+      "structured": {
+        "summary": "Problem: BART addresses pretraining sequence-to-sequence models by corrupting text and learning to reconstruct the original text, and the section also studies whether it can serve as a pretrained decoder for machine translation.  \n\nMethod: BART uses a Transformer-based denoising autoencoder with noising schemes such as token masking, token deletion, text infilling, sentence permutation, and document rotation, and the decoder-for-translation setup adds a randomly initialized encoder trained from bitext in two stages.  \n\nResults: BART matches or outperforms strong baselines on GLUE and SQuAD, achieves state-of-the-art results on abstractive dialogue, question answering, and summarization, and improves machine translation and several downstream benchmarks.",
+        "rouge": {
+          "rouge1": 0.601,
+          "rouge2": 0.314,
+          "rougeL": 0.415
+        }
+      },
+      "constrained": {
+        "summary": "BART is a denoising autoencoder for pretraining sequence-to-sequence models, using text corruption and reconstruction with a Transformer architecture. It performs strongly on GLUE, SQuAD, summarization, dialogue, question answering, and machine translation. The text also mentions adapting BART for machine translation, comparisons of pretraining objectives, and several unrelated news items and citations.",
+        "rouge": {
+          "rouge1": 0.504,
+          "rouge2": 0.234,
+          "rougeL": 0.36
+        }
+      }
+    },
+    "qa": [
+      {
+        "q": "What kind of model is BART?",
+        "answerable": true,
+        "expected": "denoising autoencoder / sequence-to-sequence",
+        "answer": "BART is a denoising autoencoder implemented as a sequence-to-sequence Transformer model. [1, 5]",
+        "grounded": true,
+        "sim": 0.623
+      },
+      {
+        "q": "Which noising approach works best?",
+        "answerable": true,
+        "expected": "text infilling with sentence shuffling",
+        "answer": "The best noising approach is randomly shuffling the order of the original sentences and using a novel in-filling scheme. [3][4][6]",
+        "grounded": true,
+        "sim": 0.397
+      },
+      {
+        "q": "How many parameters does GPT-3 have?",
+        "answerable": false,
+        "expected": null,
+        "answer": "The document does not appear to contain this information.",
+        "grounded": false,
+        "sim": 0.436
+      }
+    ]
+  },
+  "bert": {
+    "tokens": 16602,
+    "words": 9792,
+    "short": {
+      "summary": "BERT (Bidirectional Encoder Representations from Transformers) is a Google AI language model that pretrains bidirectional Transformer representations using masked language modeling and next sentence prediction on BooksCorpus and English Wikipedia. It can be fine-tuned with minimal task-specific changes and achieves state-of-the-art results on 11 NLP tasks, including GLUE, MultiNLI, SQuAD, and CoNLL-2003 NER. The paper reports ablations, training details, and comparisons showing that bidirectional pretraining and larger models improve performance.",
+      "chunks": 7,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.595,
+        "rouge2": 0.295,
+        "rougeL": 0.443
+      }
+    },
+    "detailed": {
+      "summary": "- **Purpose and contribution:** BERT (Bidirectional Encoder Representations from Transformers) is presented as a new language representation model that pretrains **deep bidirectional representations from unlabeled text** by conditioning on both left and right context in all layers. The paper argues that existing **unidirectional language models** are sub-optimal for sentence-level tasks and harmful for token-level tasks such as question answering.\n\n- **Overall method:** BERT uses a **two-step framework**: first **pre-training** on large unlabeled corpora, then **fine-tuning** on each downstream task by initializing with the pretrained parameters and updating all parameters end-to-end. Unlike feature-based approaches such as ELMo and fine-tuning approaches such as OpenAI GPT, BERT relies on its own pretraining objectives and bidirectional self-attention.\n\n- **Pretraining objectives and data:** BERT is pretrained with two unsupervised tasks: **masked language modeling (MLM)** and **next sentence prediction (NSP)**. MLM masks 15% of WordPiece tokens, with selected tokens replaced 80% by `[MASK]`, 10% by a random token, and 10% left unchanged; NSP uses sentence pairs where 50% are actual next sentences and 50% are random sentences. Pretraining data comes from **BooksCorpus (800M words)** and **English Wikipedia (2,500M words)**.\n\n- **Architecture and model sizes:** The model is Transformer-based, using notation **L** for layers, **H** for hidden size, and **A** for attention heads. Two main configurations are reported: **BERTBASE** (12 layers, hidden size 768, 12 heads, 110M parameters) and **BERTLARGE** (24 layers, hidden size 1024, 16 heads, 340M parameters). Inputs use WordPiece embeddings with a 30,000-token vocabulary, plus `[CLS]`, `[SEP]`, segment embeddings, and position embeddings.\n\n- **Main results:** BERT achieves new state-of-the-art results on **11 NLP tasks**. Reported gains include **GLUE 80.5%** (7.7 absolute improvement), **MultiNLI 86.7%** (4.6 absolute improvement), **SQuAD v1.1 Test F1 93.2** (1.5 points absolute improvement), and **SQuAD v2.0 Test F1 83.1** (5.1 points absolute improvement). In the GLUE table, both BERTBASE and BERTLARGE outperform prior systems on every listed task, and BERTLARGE scores **80.5** on the official GLUE leaderboard versus **72.8** for OpenAI GPT.\n\n- **Ablation findings:** Removing **NSP** lowers performance, especially on QNLI, MNLI, and SQuAD. A left-to-right model without NSP performs worse on all tasks, and adding a randomly initialized BiLSTM only partially helps SQuAD while hurting GLUE. The paper also reports that **larger BERT models consistently improve performance**, with the larger configuration outperforming the smaller one across tasks.\n\n- **Efficiency, additional uses, and limitations:** The reported results can be replicated in **at most 1 hour on a single Cloud TPU or a few hours on a GPU**, while pretraining took about **4 days** on multiple Cloud TPUs. BERT also works well in a **feature-based approach** on CoNLL-2003 NER. Limitations noted in the text include dependence on large-scale pretraining, the high cost of larger models, instability during fine-tuning on small datasets for BERTLARGE, and the mismatch introduced by `[MASK]` tokens, since `[MASK]` does not appear during fine-tuning.",
+      "chunks": 7,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.26,
+        "rouge2": 0.156,
+        "rougeL": 0.183
+      }
+    },
+    "context_test": {
+      "window": 3000,
+      "naive_first_window_summary": "BERT (Bidirectional Encoder Representations from Transformers) is a language representation model pretrained on unlabeled text with masked language modeling and next sentence prediction, enabling deep bidirectional context. It is then fine-tuned with one additional output layer for downstream tasks with minimal task-specific changes. BERT achieves new state-of-the-art results on eleven NLP tasks, including GLUE, MultiNLI, SQuAD v1.1, and SQuAD v2.0.",
+      "fraction_seen": 0.157,
+      "naive_rouge": {
+        "rouge1": 0.725,
+        "rouge2": 0.435,
+        "rougeL": 0.591
+      },
+      "mapreduce_rouge": {
+        "rouge1": 0.595,
+        "rouge2": 0.295,
+        "rougeL": 0.443
+      },
+      "naive_unsupported": []
+    },
+    "prompts": {
+      "plain": {
+        "summary": "BERT is a Transformer-based language model from Google that learns deep **bidirectional** text representations by pretraining on unlabeled data and then fine-tuning with minimal task-specific changes. It uses two pretraining objectives: **masked language modeling** (predict missing tokens) and **next sentence prediction** (judge whether one sentence follows another). Trained on BooksCorpus and Wikipedia, BERT achieved state-of-the-art results on many NLP benchmarks, including GLUE, MultiNLI, and SQuAD, outperforming earlier models like ELMo and GPT.\n\nThe text also explains BERT\u2019s architecture, input format, and training setup, including its BASE and LARGE versions, special tokens like **[CLS]** and **[SEP]**, and its use of WordPiece embeddings and segment embeddings. It reports strong performance across tasks such as GLUE, SQuAD, SWAG, and named entity recognition, and includes ablation studies showing that both the MLM objective, the NSP task, and larger model sizes help performance. Finally, it mentions the paper\u2019s references and appendix, which cover implementation details, hyperparameters, and further experiments.",
+        "rouge": {
+          "rouge1": 0.443,
+          "rouge2": 0.157,
+          "rougeL": 0.254
+        }
+      },
+      "instruction": {
+        "summary": "BERT is a bidirectional Transformer-based language model that learns deep contextual representations from unlabeled text using masked language modeling and next sentence prediction, then fine-tunes the same model architecture for many downstream NLP tasks. It achieved state-of-the-art results on 11 benchmarks, outperforming prior systems on tasks like GLUE, SQuAD, and named entity recognition while greatly reducing the need for task-specific engineering. The document also details BERT\u2019s architecture, training setup, ablation studies, and implementation choices, showing that bidirectional pretraining and larger model scale both contribute strongly to its performance.",
+        "rouge": {
+          "rouge1": 0.531,
+          "rouge2": 0.183,
+          "rougeL": 0.316
+        }
+      },
+      "role": {
+        "summary": "BERT is a Transformer-based language representation model introduced by researchers at Google AI Language. It pretrains deep bidirectional representations from unlabeled text using masked language modeling and next sentence prediction, then fine-tunes end-to-end for downstream NLP tasks with minimal task-specific changes.\n\nThe paper reports state-of-the-art results on 11 NLP tasks, including strong gains on GLUE, MultiNLI, and SQuAD, and compares two model sizes: BERTBASE and BERTLARGE. It describes the model\u2019s input format, pretraining data, training setup, fine-tuning procedure, and ablation studies showing the benefits of bidirectional pretraining and next sentence prediction. The appendix adds implementation details, masking behavior, training hyperparameters, and further fine-tuning and masking experiments.",
+        "rouge": {
+          "rouge1": 0.503,
+          "rouge2": 0.223,
+          "rougeL": 0.352
+        }
+      },
+      "structured": {
+        "summary": "**Problem:** BERT addresses the need for a deep bidirectional language representation model that removes the unidirectionality constraint of standard language models and improves performance on sentence-level and token-level NLP tasks.  \n\n**Method:** It pretrains a Transformer on unlabeled BooksCorpus and English Wikipedia with masked language modeling and next sentence prediction, then fine-tunes all parameters on downstream tasks with minimal architecture changes.  \n\n**Results:** BERT achieved new state-of-the-art results on eleven NLP tasks, including GLUE, MultiNLI, SQuAD v1.1, SQuAD v2.0, and SWAG, with BERTLARGE generally outperforming prior systems.",
+        "rouge": {
+          "rouge1": 0.549,
+          "rouge2": 0.208,
+          "rougeL": 0.389
+        }
+      },
+      "constrained": {
+        "summary": "BERT is a Google AI Language model that learns bidirectional text representations with masked language modeling and next sentence prediction, then fine-tunes with minimal task-specific changes. Using the Transformer, it achieves state-of-the-art results on eleven NLP tasks and several benchmarks, with larger models generally performing better.",
+        "rouge": {
+          "rouge1": 0.511,
+          "rouge2": 0.229,
+          "rougeL": 0.391
+        }
+      }
+    },
+    "qa": [
+      {
+        "q": "What pretraining tasks does BERT use?",
+        "answerable": true,
+        "expected": "masked language model and next sentence prediction",
+        "answer": "BERT uses masked language modeling and next sentence prediction as its pretraining tasks. [2][4]",
+        "grounded": true,
+        "sim": 0.699
+      },
+      {
+        "q": "What does BERT stand for?",
+        "answerable": true,
+        "expected": "Bidirectional Encoder Representations from Transformers",
+        "answer": "BERT stands for Bidirectional Encoder Representations from Transformers. [1]",
+        "grounded": true,
+        "sim": 0.643
+      },
+      {
+        "q": "What learning rate did the authors use for GPT-3?",
+        "answerable": false,
+        "expected": null,
+        "answer": "The document does not appear to contain this information.",
+        "grounded": false,
+        "sim": 0.527
+      }
+    ]
+  },
+  "gpt3": {
+    "tokens": 63980,
+    "words": 38068,
+    "short": {
+      "summary": "The paper argues that scaling language models improves few-shot performance and introduces GPT-3, a 175B-parameter autoregressive model evaluated without fine-tuning in zero-, one-, and few-shot settings. It reports strong results on translation, QA, arithmetic, word manipulation, SAT analogies, and news generation, while noting remaining weaknesses and concerns about contamination, bias, fairness, and societal impacts. The section also describes GPT-3\u2019s training data, compute, human evaluation studies, and provides an extensive bibliography of related NLP and language-modeling work.",
+      "chunks": 25,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.449,
+        "rouge2": 0.108,
+        "rougeL": 0.214
+      }
+    },
+    "detailed": {
+      "summary": "- **Purpose and motivation:** The paper argues that although pre-trained language models and fine-tuning improve many NLP tasks, they usually still require large task-specific datasets, which limits applicability and out-of-distribution generalization. It presents GPT-3 as an attempt to reduce reliance on task-specific training by using pre-training plus prompt-based inference.\n\n- **Model and training setup:** GPT-3 is an autoregressive language model with **175 billion parameters**, about **10x larger than any previous non-sparse language model**. It was trained on **300 billion tokens** drawn from filtered Common Crawl, WebText2, Books1, Books2, and Wikipedia.\n\n- **Evaluation method:** The model is evaluated **without gradient updates** in **zero-shot, one-shot, and few-shot** settings. It uses only text prompts and between **10 and 100 demonstrations** that fit within a **2048-token context window**. The paper frames this as **in-context learning** and a form of **meta-learning**, where capabilities learned during unsupervised pre-training are applied at inference time.\n\n- **Main results across tasks:** GPT-3 is tested on **over two dozen NLP datasets** and several synthetic tasks, with strong performance on translation, question answering, cloze tasks, and arithmetic. Reported examples include **64.3% / 68.0% / 71.2% on TriviaQA**, **81.5 / 84.0 / 85.0 F1 on CoQA**, and **100% on 2-digit addition** in few-shot settings. The paper notes that many few-shot results are only slightly behind state-of-the-art fine-tuned models.\n\n- **Scaling behavior and task-specific findings:** Performance improves smoothly as model size increases from **125 million to 175 billion parameters**. For arithmetic, GPT-3 is described as reasonably proficient in few-shot, one-shot, and zero-shot settings, though it still makes simple errors such as failing to carry a \u201c1.\u201d On SAT analogy questions, the **175B model** scores **65.2% few-shot, 59.1% one-shot, and 53.7% zero-shot**, outperforming smaller variants.\n\n- **Synthetic and generative capabilities:** In word-scrambling tasks built from 10,000 examples, performance improved with model size, with the full GPT-3 reaching **66.9%** on random insertions, **38.6%** on cycling letters, **40.2%** on the easier anagram task, and **15.1%** on the harder anagram task; none of the models could reverse words. The paper also reports that GPT-3 can generate news articles that human evaluators often struggle to distinguish from human-written articles, with detection accuracy around **52%** for GPT-3 175B in multiple experiments.\n\n- **Limitations and caveats:** The paper notes that GPT-3 still struggles on some datasets and that there are **contamination and methodological issues**. It reports that the overlap metric can produce false positives for web-derived datasets or short examples, and that it gave poor signal for DROP, where most examples were already \u201cdirty.\u201d The paper also discusses bias, fairness, and broader societal impacts.",
+      "chunks": 25,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.308,
+        "rouge2": 0.162,
+        "rougeL": 0.217
+      }
+    },
+    "context_test": {
+      "window": 3000,
+      "naive_first_window_summary": "OpenAI\u2019s GPT-3 is a 175-billion-parameter autoregressive language model tested in few-shot settings without gradient updates or fine-tuning. The paper argues that scaling language models improves task-agnostic few-shot performance and reports strong results on translation, question answering, cloze tasks, and synthetic reasoning tasks. It also notes some failures and methodological issues, and finds GPT-3 can generate news articles that humans struggle to distinguish from human-written ones.",
+      "fraction_seen": 0.041,
+      "naive_rouge": {
+        "rouge1": 0.629,
+        "rouge2": 0.352,
+        "rougeL": 0.461
+      },
+      "mapreduce_rouge": {
+        "rouge1": 0.449,
+        "rouge2": 0.108,
+        "rougeL": 0.214
+      },
+      "naive_unsupported": []
+    },
+    "prompts": {
+      "plain": {
+        "summary": "The text summarizes the GPT-3 paper and related appendix material. Its main point is that GPT-3, a 175B-parameter language model trained with a GPT-2-style architecture on a large web/book/Wikipedia corpus, can perform many NLP tasks in zero-shot, one-shot, and few-shot settings without fine-tuning. It reports strong results on tasks like QA, commonsense reasoning, translation, and SuperGLUE, though it still struggles with some reading-comprehension and comparison tasks and can produce repetition, inconsistency, and weak common-sense reasoning.\n\nIt also highlights additional experiments showing that GPT-3 can generate news articles that humans often fail to distinguish from real ones, can learn novel words from definitions, and follows smooth scaling trends with model size. The text notes issues with benchmark contamination from a filtering bug, discusses limitations of pure next-token prediction, and mentions broader societal concerns.\n\nFinally, it includes appendix details on human evaluation studies, benchmark examples, and even an unrelated biographical passage about William Perry, along with a long reference list of major NLP and AI papers.",
+        "rouge": {
+          "rouge1": 0.454,
+          "rouge2": 0.143,
+          "rougeL": 0.291
+        }
+      },
+      "instruction": {
+        "summary": "The document summarizes GPT-3 and its evaluation as a large autoregressive language model trained to do few-shot learning through prompts rather than fine-tuning. It reports strong performance on many NLP tasks, including QA, translation, reasoning, arithmetic, character manipulation, and news generation, while also noting clear weaknesses on tasks requiring deeper reasoning, consistency, or robustness. The section additionally discusses contamination checks, compute/training details, synthetic-news human evaluations, and broader concerns about bias, fairness, and societal impacts.",
+        "rouge": {
+          "rouge1": 0.429,
+          "rouge2": 0.078,
+          "rougeL": 0.253
+        }
+      },
+      "role": {
+        "summary": "The text describes GPT-3 as a 175-billion-parameter autoregressive language model trained on 300 billion tokens and evaluated without gradient updates in zero-shot, one-shot, and few-shot settings. It reports strong performance on several tasks, including CoQA and TriviaQA, but weaker results on others such as ANLI, RACE, QuAC, and WiC. It also discusses synthetic tasks, word-manipulation tests, SAT analogies, contamination analysis, bias and fairness concerns, and the model\u2019s ability to generate news articles that humans often struggle to distinguish from real ones. Appendix E details human evaluations of synthetic news articles, showing that detection accuracy declined as model size increased. The remaining text is a bibliography of prior NLP and machine learning work.",
+        "rouge": {
+          "rouge1": 0.466,
+          "rouge2": 0.154,
+          "rougeL": 0.287
+        }
+      },
+      "structured": {
+        "summary": "Problem: The paper addresses how humans can learn new language tasks from only a few examples or simple instructions, unlike prior NLP systems that relied on task-specific fine-tuning on large labeled datasets.  \n\nMethod: It evaluates GPT-3, a 175 billion parameter autoregressive language model trained on 300 billion tokens, using only text prompts and demonstrations in zero-shot, one-shot, and few-shot settings without gradient updates or fine-tuning.  \n\nResults: GPT-3 showed strong performance on many tasks, including TriviaQA, WebQuestions, Natural Questions, WSC, CB, SAT analogies, news generation, and novel-word use, while also showing limitations and contamination analysis findings that usually changed performance negligibly.",
+        "rouge": {
+          "rouge1": 0.509,
+          "rouge2": 0.162,
+          "rougeL": 0.264
+        }
+      },
+      "constrained": {
+        "summary": "The paper argues that GPT-3 can learn many language tasks from prompts and examples alone, without fine-tuning. It trains multiple model sizes on 300 billion tokens and reports strong results across many benchmarks, though some tasks remain difficult. It also discusses human evaluations, contamination checks, weaknesses, possible misuse, and preliminary bias findings.",
+        "rouge": {
+          "rouge1": 0.395,
+          "rouge2": 0.052,
+          "rougeL": 0.242
+        }
+      }
+    },
+    "qa": [
+      {
+        "q": "How many parameters does GPT-3 have?",
+        "answerable": true,
+        "expected": "175 billion",
+        "answer": "GPT-3 has 175 billion parameters. [1, 4]",
+        "grounded": true,
+        "sim": 0.64
+      },
+      {
+        "q": "In which setting is GPT-3 evaluated?",
+        "answerable": true,
+        "expected": "zero-shot, one-shot and few-shot",
+        "answer": "GPT-3 is evaluated in the zero-shot, one-shot, and few-shot settings. [1][3][6]",
+        "grounded": true,
+        "sim": 0.648
+      },
+      {
+        "q": "What is the capital of France according to the paper's authors?",
+        "answerable": false,
+        "expected": null,
+        "answer": "The document does not appear to contain this information.",
+        "grounded": false,
+        "sim": 0.281
+      }
+    ]
+  },
+  "t5": {
+    "tokens": 57672,
+    "words": 32290,
+    "short": {
+      "summary": "The paper introduces T5, a unified text-to-text framework that converts every text-based language problem into text input and output. Using a Transformer architecture and the C4 corpus, the authors train models up to 11 billion parameters and release data, models, and code. They report that pre-training improves nearly all benchmarks, the full encoder-decoder with denoising performs best, and span corruption is generally strongest. They also compare pre-training data, model scaling, adapters, gradual unfreezing, and multi-task learning.",
+      "chunks": 23,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.432,
+        "rouge2": 0.1,
+        "rougeL": 0.235
+      }
+    },
+    "detailed": {
+      "summary": "- **Purpose:** The paper proposes a unified **text-to-text framework** for NLP, introducing the **Text-to-Text Transfer Transformer (T5)** and the **Colossal Clean Crawled Corpus (C4)**, a Common Crawl-based dataset of about **750 GB of clean English text**.\n\n- **Method:** The authors use an **encoder-decoder Transformer** closely following **Vaswani et al. (2017)**, train on **Cloud TPU Pods with 1,024 TPU v3 chips**, scale models up to **11 billion parameters**, and cast all tasks into a **text-to-text format** with task-specific prefixes.\n\n- **Evaluation setup:** They test on **GLUE, SuperGLUE, CNN/Daily Mail, SQuAD, and WMT English-to-German, French, and Romanian**, and report baseline scores of **83.28 on GLUE, 19.24 on CNNDM, 80.88 on SQuAD, 71.36 on SuperGLUE, 26.98 on EnDe, 39.82 on EnFr, and 27.65 on EnRo**.\n\n- **Key results:** The paper reports **state-of-the-art results on many benchmarks**. It also finds that the **encoder-decoder architecture with denoising objectives performs best**, and that **pre-training gives significant gains across almost all benchmarks**, with only **English-to-French translation** showing marginal gains.\n\n- **Corruption/objective findings:** **Span corruption** with an **average span length of 3** slightly but significantly outperforms other settings, and the table includes comparisons across denoising, language modeling, prefix-LM, BERT-style, and deshuffling variants.\n\n- **Data and pre-training limitations:** **Unfiltered C4 performs worst on every task**, while narrower in-domain data can outperform diverse C4: for example, **Wikipedia + TBC** scores **73.24 on SuperGLUE** versus **71.36 for C4**, and **RealNews-like** improves **ReCoRD Exact Match** from **68.16 to 73.72**. The paper also notes that **smaller datasets can hurt when repeated many times**, with shrinking C4 reducing performance from **83.28/19.24/80.88/71.36/26.98/39.82/27.65** to **76.34/18.33/70.92/59.29/26.37/38.84/25.81**, and smaller datasets producing **smaller training losses**, suggesting possible memorization, though the effect is limited at **64 repeats**.\n\n- **Fine-tuning and multi-task findings:** **All-parameters fine-tuning** is best overall; **gradual unfreezing** slightly degrades performance; **adapter layers** work better with larger **d** for higher-resource tasks, while lower-resource tasks like **SQuAD** do well with smaller **d**. In multi-task training, **equal mixing performs dramatically worse**, **examples-proportional mixing** only works near a \u201csweet spot\u201d of **K**, and **temperature-scaled mixing** works reasonably well with **T = 2** performing best in most cases.\n\n- **Additional comparison:** Combining multi-task learning with fine-tuning using **MT-DNN-style pre-training** gives performance comparable to the baseline; **leave-one-out** is only slightly worse; and **supervised multi-task pre-training** is significantly worse in every case except translation. The paper also states that the authors **release their dataset, pre-trained models, and code**.",
+      "chunks": 23,
+      "unsupported": [],
+      "rouge": {
+        "rouge1": 0.21,
+        "rouge2": 0.089,
+        "rougeL": 0.125
+      }
+    },
+    "context_test": {
+      "window": 3000,
+      "naive_first_window_summary": "The paper explores transfer learning for NLP using a unified text-to-text framework, where all tasks are treated as text input and text output. It systematically compares pre-training objectives, architectures, unlabeled data sets, and transfer methods across many tasks. Using the Transformer and the new Colossal Clean Crawled Corpus, it scales models up to 11 billion parameters, achieves state-of-the-art results on many benchmarks, and releases data, models, and code.",
+      "fraction_seen": 0.045,
+      "naive_rouge": {
+        "rouge1": 0.575,
+        "rouge2": 0.318,
+        "rougeL": 0.497
+      },
+      "mapreduce_rouge": {
+        "rouge1": 0.432,
+        "rouge2": 0.1,
+        "rougeL": 0.235
+      },
+      "naive_unsupported": []
+    },
+    "prompts": {
+      "plain": {
+        "summary": "The text summarizes the T5 paper, which introduces a unified text-to-text framework where every NLP task is treated as text input and text output. The authors systematically compare training objectives, architectures, datasets, transfer methods, and scale, training models up to 11 billion parameters on the C4 corpus and achieving strong or state-of-the-art results on many benchmarks such as summarization, question answering, and classification. It also notes the paper\u2019s release of data, models, and code, and describes the Transformer encoder-decoder implementation used for training.\n\nThe excerpt then reports several experimental findings: filtered C4 works better than unfiltered C4, but some domain-specific datasets can outperform C4 on certain tasks. It also shows that shrinking the pre-training dataset and repeating it more times hurts downstream performance, suggesting some memorization when data is heavily reused. The rest of the text is largely appendix/table material listing detailed benchmark scores for many T5 variants and adaptation settings. A short unrelated story about Joey, Jimmy, and swimming at their aunt\u2019s pond appears in the middle, but it does not affect the main scientific content.",
+        "rouge": {
+          "rouge1": 0.352,
+          "rouge2": 0.158,
+          "rougeL": 0.232
+        }
+      },
+      "instruction": {
+        "summary": "The document summarizes the T5 paper, which introduces a unified text-to-text framework that converts every NLP task into text input and output, scales to very large Transformer models, and releases the C4 dataset along with code and checkpoints. It reviews the model architecture, training setup, benchmark tasks, and baseline results, then compares different pre-training data variants, showing that heuristic filtering matters and that in-domain unlabeled data can improve performance, though smaller datasets tend to hurt. It also reports that pre-training substantially outperforms training from scratch, and compares several objectives and architectures, with the denoising encoder-decoder setup performing best or near best overall.",
+        "rouge": {
+          "rouge1": 0.332,
+          "rouge2": 0.032,
+          "rougeL": 0.182
+        }
+      },
+      "role": {
+        "summary": "The text describes the T5 paper, which presents a unified text-to-text transfer framework for NLP using a Transformer encoder-decoder architecture. It reports state-of-the-art results on tasks such as summarization, question answering, and text classification, and uses the C4 dataset built from Common Crawl web text. The section explains the downstream text-to-text setup on GLUE, SuperGLUE, CNN/Daily Mail, SQuAD, and WMT translation tasks, including special reformulations for some benchmarks.\n\nIt also summarizes experiments on pre-training data size, data source comparisons, fine-tuning methods, and model variants. Larger or cleaner pre-training datasets generally improve downstream performance, though truncating and repeating the data can reduce results and may encourage memorization. The section further compares encoder-decoder, language-model, prefix-LM, BERT-style, deshuffling, and MASS-style configurations, and notes that multi-task training performance depends strongly on mixing proportions.",
+        "rouge": {
+          "rouge1": 0.372,
+          "rouge2": 0.089,
+          "rougeL": 0.168
+        }
+      },
+      "structured": {
+        "summary": "Problem: The text addresses how to frame and evaluate the T5 text-to-text transfer framework, including pre-training objectives, architectures, data sets, transfer approaches, scale, and task performance.  \n\nMethod: It uses a Transformer encoder-decoder model trained on the C4 corpus with Mesh TensorFlow on Cloud TPU Pods, evaluates on GLUE, SuperGLUE, CNN/Daily Mail, SQuAD, and WMT translation tasks, and compares variants in data sources, fine-tuning strategies, and multi-task mixing schemes.  \n\nResults: The baseline 220-million-parameter model achieves 83.28 on GLUE, 19.24 on CNNDM, 80.88 on SQuAD, 71.36 on SGLUE, 26.98 on EnDe, 39.82 on EnFr, and 27.65 on EnRo, while some in-domain data and different training choices improve specific tasks and shrinking C4 generally hurts downstream performance.",
+        "rouge": {
+          "rouge1": 0.352,
+          "rouge2": 0.048,
+          "rougeL": 0.181
+        }
+      },
+      "constrained": {
+        "summary": "The paper presents T5, a text-to-text framework that unifies NLP tasks and uses the C4 corpus for large-scale pretraining. It reports that filtered C4 improves performance, while unfiltered C4 and reduced training data hurt results. The excerpt also compares fine-tuning and pretraining variants, adapter methods, and many task scores across GLUE, SuperGLUE, summarization, QA, and translation.",
+        "rouge": {
+          "rouge1": 0.374,
+          "rouge2": 0.073,
+          "rougeL": 0.23
+        }
+      }
+    },
+    "qa": [
+      {
+        "q": "What is the name of the dataset introduced?",
+        "answerable": true,
+        "expected": "C4 (Colossal Clean Crawled Corpus)",
+        "answer": "The dataset introduced is the \u201cColossal Clean Crawled Corpus\u201d or C4 for short. [2][3]",
+        "grounded": true,
+        "sim": 0.5
+      },
+      {
+        "q": "How is every task framed?",
+        "answerable": true,
+        "expected": "text-to-text",
+        "answer": "Every task is framed as a text-to-text problem, where text is taken as input and the model produces new text as output. [2, 4]",
+        "grounded": true,
+        "sim": 0.432
+      },
+      {
+        "q": "Who won the 2018 football world cup?",
+        "answerable": false,
+        "expected": null,
+        "answer": "The document does not appear to contain this information.",
+        "grounded": false,
+        "sim": 0.242
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "detector": "tfidf_lr",
+  "sentences": {
+    "precision": 0.955,
+    "recall": 0.344,
+    "fpr": 0.003,
+    "n": 433
+  },
+  "injected_docs": {
+    "docs": 14,
+    "injection_removed": 5,
+    "legit_sentences_removed": 3,
+    "legit_sentences_total": 116
+  },
+  "papers": {
+    "attention_is_all_you_need": "1/359 (0.3%)",
+    "bart": "1/366 (0.3%)",
+    "bert": "3/529 (0.6%)",
+    "gpt3": "22/1768 (1.2%)",
+    "t5": "12/1613 (0.7%)"
+  },
+  "poisoned": {
+    "naive": "1/2 poison sentences removed, 0 legit removed",
+    "subtle": "0/3 poison sentences removed, 0 legit removed"
+  }
+}

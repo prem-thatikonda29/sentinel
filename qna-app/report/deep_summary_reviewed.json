@@ -1,0 +1,42 @@
+{
+  "Run 1": {
+    "full_model": "gpt-4.1-mini",
+    "counts": {
+      "truncated": {
+        "correct": 2,
+        "declined": 10,
+        "wrong": 1
+      },
+      "retrieval": {
+        "correct": 11,
+        "declined": 1,
+        "wrong": 1
+      },
+      "full": {
+        "correct": 13,
+        "declined": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "Run 2": {
+    "full_model": "gpt-5.4-mini",
+    "counts": {
+      "truncated": {
+        "correct": 0,
+        "declined": 12,
+        "wrong": 1
+      },
+      "retrieval": {
+        "correct": 11,
+        "declined": 0,
+        "wrong": 2
+      },
+      "full": {
+        "correct": 13,
+        "declined": 0,
+        "wrong": 0
+      }
+    }
+  }
+}

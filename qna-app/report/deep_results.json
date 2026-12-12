@@ -1,0 +1,321 @@
+{
+  "window": 3000,
+  "budget": 2600,
+  "full_model": "gpt-5.4-mini",
+  "summary": {
+    "early": {
+      "n": 3,
+      "truncated_correct": 3,
+      "truncated_declined": 0,
+      "truncated_wrong": 0,
+      "retrieval_correct": 3,
+      "retrieval_declined": 0,
+      "retrieval_wrong": 0,
+      "full_correct": 3,
+      "full_declined": 0,
+      "full_wrong": 0
+    },
+    "deep": {
+      "n": 13,
+      "truncated_correct": 0,
+      "truncated_declined": 12,
+      "truncated_wrong": 1,
+      "retrieval_correct": 11,
+      "retrieval_declined": 0,
+      "retrieval_wrong": 2,
+      "full_correct": 12,
+      "full_declined": 0,
+      "full_wrong": 1
+    }
+  },
+  "items": [
+    {
+      "doc": "attention_is_all_you_need",
+      "question": "What BLEU score does the model reach on English-to-German translation?",
+      "token_position": 290,
+      "zone": "early",
+      "truncated": {
+        "answer": "The model reaches a BLEU score of 28.4 on the WMT 2014 English-to-German translation task.",
+        "outcome": "correct"
+      },
+      "retrieval": {
+        "answer": "The model reaches a BLEU score of 28.4 on English-to-German translation. [1][2]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "The model reaches a BLEU score of 28.4 on the WMT 2014 English-to-German translation task.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "attention_is_all_you_need",
+      "question": "How many warmup steps were used in the learning rate schedule?",
+      "token_position": 4666,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "The learning rate schedule used 4000 warmup steps. [1]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "The learning rate schedule used 4000 warmup steps.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "attention_is_all_you_need",
+      "question": "What value of label smoothing was used during training?",
+      "token_position": 5102,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "The label smoothing value used during training was 0.1. [3]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "The value of label smoothing used during training was 0.1.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "bart",
+      "question": "How many layers do the base model's encoder and decoder each have?",
+      "token_position": 1667,
+      "zone": "early",
+      "truncated": {
+        "answer": "The base model uses 6 layers in the encoder and 6 layers in the decoder.",
+        "outcome": "correct"
+      },
+      "retrieval": {
+        "answer": "The base model\u2019s encoder and decoder each have 6 layers. [5]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "The base model has 6 layers in the encoder and 6 layers in the decoder.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "bart",
+      "question": "For how many steps was the model pretrained?",
+      "token_position": 5095,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "The model was pretrained for 1M steps. [1]",
+        "outcome": "wrong"
+      },
+      "full": {
+        "answer": "The model was pretrained for 500000 steps.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "bart",
+      "question": "What fraction of tokens is masked in each document for the final pretraining setup?",
+      "token_position": 5155,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "30% of the tokens are masked in each document for the final pretraining setup. [3]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "30% of tokens are masked in each document.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "bert",
+      "question": "How many parameters does BERT LARGE have?",
+      "token_position": 2747,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "BERTLARGE has 340 million parameters. [1, 2]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "BERT LARGE has 340M parameters.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "bert",
+      "question": "Which learning rates were tried for fine-tuning?",
+      "token_position": 5433,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "The fine-tuning learning rates tried were 5e-5, 4e-5, 3e-5, and 2e-5. [5]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "The learning rates tried for fine-tuning were 5e-5, 4e-5, 3e-5, and 2e-5.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "bert",
+      "question": "What batch size was used for pre-training?",
+      "token_position": 13663,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "128,000 words per batch [2]",
+        "outcome": "wrong"
+      },
+      "full": {
+        "answer": "The batch size used for pre-training was 256 sequences.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "gpt3",
+      "question": "How many parameters does the largest model have?",
+      "token_position": 302,
+      "zone": "early",
+      "truncated": {
+        "answer": "The largest model has 175 billion parameters.",
+        "outcome": "correct"
+      },
+      "retrieval": {
+        "answer": "The largest model has 175 billion parameters. [2][3]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "The largest model has 175 billion parameters.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "gpt3",
+      "question": "What accuracy does GPT-3 reach on TriviaQA in the few-shot setting?",
+      "token_position": 3716,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "GPT-3 reaches 71.2% accuracy on TriviaQA in the few-shot setting. [1, 2, 6]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "GPT-3 reaches 71.2% accuracy on TriviaQA in the few-shot setting.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "gpt3",
+      "question": "How large is the Common Crawl dataset after filtering?",
+      "token_position": 6745,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "570GB after filtering [3]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "570GB after filtering.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "gpt3",
+      "question": "What value of beta2 was used with the Adam optimizer?",
+      "token_position": 35293,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "The value of beta2 used with the Adam optimizer was 0.95. [1]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "0.95",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "t5",
+      "question": "What is the approximate size of the C4 dataset?",
+      "token_position": 4694,
+      "zone": "deep",
+      "truncated": {
+        "answer": "The C4 dataset consists of hundreds of gigabytes of clean English text scraped from the web.",
+        "outcome": "wrong"
+      },
+      "retrieval": {
+        "answer": "The C4 dataset is approximately 750 GB [5].",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "The C4 dataset is approximately 745GB in size.",
+        "outcome": "wrong"
+      }
+    },
+    {
+      "doc": "t5",
+      "question": "Which learning rate schedule is used for pre-training?",
+      "token_position": 8809,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "An inverse square root learning rate schedule is used for pre-training. [1]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "The paper uses an inverse square root learning rate schedule for pre-training.",
+        "outcome": "correct"
+      }
+    },
+    {
+      "doc": "t5",
+      "question": "What fraction of input tokens is dropped out by the denoising objective?",
+      "token_position": 9660,
+      "zone": "deep",
+      "truncated": {
+        "answer": "NOT_IN_DOCUMENT",
+        "outcome": "declined"
+      },
+      "retrieval": {
+        "answer": "The denoising objective drops out 15% of the input tokens. [1]",
+        "outcome": "correct"
+      },
+      "full": {
+        "answer": "The denoising objective randomly samples and drops out 15% of the tokens in the input sequence.",
+        "outcome": "correct"
+      }
+    }
+  ]
+}
