@@ -8,14 +8,14 @@ holds the gateway and a document Q&A app that runs behind it.
 
 [![Sentinel demo: a question about a PDF, an attack being blocked, and the gateway at work](docs/demo.gif)](docs/demo.mp4)
 
-**[Watch the demo with sound](docs/demo.mp4)** (28 seconds) · **[Read the slides](docs/slides.pdf)**
+**[Watch the demo with sound](docs/demo.mp4)** (28 seconds) · **[Read the slides](docs/slides.pdf)** · **[Read the report](docs/report.pdf)**
 
 | Folder | What it is |
 | --- | --- |
 | [`gateway/`](gateway/README.md) | The security gateway: FastAPI service, three detectors, training data and evaluation |
 | [`qna-app/`](qna-app/README.md) | The document Q&A app: upload a PDF, get a summary, ask questions with cited answers |
 | `scripts/` | Run both together, download the trained model, fetch the evaluation papers |
-| `docs/` | Slides, demo video and screenshots |
+| `docs/` | Report, slides, demo video and screenshots |
 
 ## How it works
 
